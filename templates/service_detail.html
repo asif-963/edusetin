@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<style>
+    .service-content {
+        max-width: 100%;
+        margin-top: 15px;
+    }
+
+    .service-content p {
+        line-height: 1.6;
+        text-align: justify;
+        margin: 0 auto;
+        max-width: 100%;
+        word-wrap: break-word;
+    }
+
+    /* Service Banner Styling - Same as Country Detail */
+    .service-banner {
+        margin-bottom: 30px;
+        width: 100%;
+        max-height: 446px;
+        overflow: hidden;
+        border-radius: 8px;
+    }
+
+    .service-banner img.service-image {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+    }
+
+    /* Content Wrapper for proper text handling */
+    .content-wrapper {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .description-content {
+        width: 100%;
+        text-align: justify;
+        line-height: 1.6;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .description-content p {
+        margin-bottom: 15px;
+        hyphens: auto;
+        font-size: 16px;
+        color: #555;
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    h2.mb-20 {
+        color: #222;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .pl-50, .pl-md-15, .pl-xs-15 {
+            padding-left: 15px !important;
+            padding-right: 15px !important;
+        }
+        
+        .description-content {
+            text-align: left;
+            hyphens: auto;
+            word-break: break-word;
+        }
+        
+        .description-content p {
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        
+        .service-banner {
+            max-height: 300px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .service-banner {
+            max-height: 250px;
+        }
+        
+        .description-content p {
+            font-size: 14px;
+        }
+    }
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+<!-- Breadcrumb -->
+<div class="breadcrumb-area bg-dark text-light text-center bg-cover" style="background-image: url('{{ service.image.url }}');">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <h1>{{ service.title}}</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li><a href="{% url 'index' %}"><i class="fas fa-home"></i> Home</a></li>
+                        <li class="active">{{ service.title }}</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Service Details -->
+<div class="services-details-area default-padding">
+    <div class="container">
+        <div class="row">
+            <!-- Left Content -->
+            <div class="col-xl-8 col-lg-7 order-lg-last pl-50 pl-md-15 pl-xs-15">
+                <!-- Service Banner - Same as Country Detail -->
+                <div class="service-banner mb-30">
+                    {% if service.image %}
+                        <img src="{{ service.image.url }}" alt="{{ service.title }}" class="service-image">
+                    {% else %}
+                        <img src="{% static 'assets/img/banner/default.jpg' %}" alt="{{ service.title }}" class="service-image">
+                    {% endif %}
+                </div>
+                
+                <!-- Content Wrapper - Same as Country Detail -->
+                <div class="content-wrapper">
+                    <h2 class="mb-20">{{ service.title }}</h2>
+                    <div class="description-content">
+                        {% if service.description %}
+                        <p>{{ service.description|safe }}</p>
+                        {% else %}
+                        <p>No description available for {{ service.title }}.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-xl-4 col-lg-5 mt-md-120 mt-xs-50 services-sidebar">
+                <!-- Other Services List -->
+                <div class="single-widget services-list-widget">
+                    <h4>Other Services</h4>
+                    <div class="content" style="max-height: 300px; overflow-y: auto;">
+                        <ul>
+                            {% for s in services %}
+                                <li class="{% if s.pk == service.pk %}current-item{% endif %}">
+                                    <a href="{% url 'service_detail' s.pk %}">{{ s.title }}</a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="single-widget text-light appl-visa-widget" style="background-image: url('{% static 'assets/img/shape/1.jpg' %}');">
+                    <h4>Dream Tour</h4>
+                    <h2>Explore The World</h2>
+                    <a href="{% url "about" %}" class="btn-style-one btn-light circle">Discover More <span></span></a>
+                </div>
+
+                <!-- Downloads -->
+                {% if service.pdf %}
+                <div class="single-widget widget-brochure">
+                    <h4 class="widget-title">Downloads</h4>
+                    <ul>
+                        <li>
+                            <a href="{{ service.pdf.url }}" download>
+                                <i class="fas fa-file-pdf"></i> Service Document
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
